@@ -74,7 +74,7 @@ function sidebarHtml($variant) {
   $svg = $glyphSvg
   foreach ($k in 'GX','GY','GW','GH') { $svg = $svg -replace "__${k}__", $p[$k] }
   "<!doctype html><html><head><meta charset='utf-8'><style>$css</style></head><body>$svg" +
-  "<div class='wm'>Glyvex</div><div class='sub'>Provisions</div><div class='tag'>IA local, sin nube</div><div class='ftr'>GLYVEX GROUP</div></body></html>"
+  "<div class='wm'>Glyvex</div><div class='sub'>Provisions</div><div class='tag'>100% local</div><div class='ftr'>GLYVEX GROUP</div></body></html>"
 }
 
 $tmp = Join-Path $env:TEMP ("prov-nsis-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
