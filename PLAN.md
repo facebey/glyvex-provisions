@@ -242,6 +242,15 @@ Set de documentación bilingüe espejando el patrón OSS de la Suite (EN primari
 - **Instalación**: 0.2.2 corregido sobre el 0.2.2 malo en `D:\Glyvex Provisions` (NSIS `/S /D=`, por-usuario, exit 0); exe `FileVersion 0.2.2` + bundle U24 instalado. **Verificación en vivo** (`verify-live-022.ps1`, script nuevo): sidecar arriba en 8321 → `index.html` referencia `index-DMizXyXp.js` (281.015 B servidos) y el JS contiene `ai-suite.glyvexgroup.com` + "Acerca de" + "Verificar actualizaciones". El endpoint health es `/api/healthz`.
 - **Merge nota + borrado de ramas 2026-11-09 (GO de Fabian)**: verificadas mergueadas con `git branch --merged main`; eliminadas `feature/about-update-web` (local), `release/v0.2.2` (local + remota) y esta rama efímera `docs/incidente-release-v022` tras el merge. Estado final: **solo `main`** local y remota (y la rama de release ya no existe; el tag `v0.2.2` queda intacto).
 
+### Sidebar NSIS — tagline neutralizado «100% local» (2026-12-07)
+
+Seguimiento del ítem **NSIS-SIDEBAR de la Suite** (allí cerrado con `e618f4a`/merge `0c16f8f`): el installer **en inglés** mostraba el tagline **«IA local, sin nube»** quemado en el bitmap de la sidebar. NSIS no puede conmutar el bitmap MUI por idioma (recurso compile-time, un solo `sidebarImage` en `NsisConfig`), así que la solución — misma decisión que en la Suite, GO de Fabian — es neutralizar el texto: **«100% local»**, idéntico ES/EN.
+
+- Fix hecho **en la fuente**: `assets/brand/installer/nsis/src/generate-nsis.ps1` (div `.tag`). Verado primero que el pipeline sigue siendo **byte-idéntico reproducible**: corrida sin edits regeneró los 8 assets con sha256 idénticos a los commiteados (headers incluidos). Tras el edit, solo cambian `nsis-sidebar-{oscuro,claro}.{png,bmp}` (diff de píxeles acotado a la banda del tagline y 231–243 / x 35–129; headers intactos en git). Formato BMP idéntico (154.542 B, cabecera byte a byte).
+- **QA**: los BMP nuevos compilan sin errores con el makensis 3.13 cacheado que usa Tauri (`%LOCALAPPDATA%\tauri\NSIS-3.13`, instalador de prueba con `MUI_WELCOMEFINISHPAGE_BITMAP`/`MUI_HEADERIMAGE_BITMAP`); render final verado visualmente en preview de los 4 assets. Render real en pantalla no capturado aquí (ventanas del usuario tapaban la posición; la veración visual equivalente ya se hizo en la Suite con el mismo NSIS, MUI y dims 164×314). Veración definitiva: próximo `build.ps1`/release.
+- **No toca**: el tagline «IA local, sin nube» hardcodeado en el splash de la app (`web/src/tauri.ts` L146) — es UI de la app, no del instalador; revisar si algún día la app se i18n. CHANGELOG: sin entrada ahora; se redacta al abrir el próximo ciclo (0.2.3). El fix viaja con el próximo release; v0.2.2 publicado no se pisa.
+
+
 ## 7. Decisiones
 
 1. **Stack**: ✅ **A — FastAPI + React (Vite + TypeScript)** (elegido por Fabian, 2026-10-24).
